@@ -103,7 +103,20 @@ jobs:
           fileName: "venue-registry.json"
           out-file-path: "previous-registry"
 
-      - name: Build seen registry
+      # The showing registry: every showing of the last year, kept so the
+      # website's film club and festival pages can say when they last screened.
+      # Separate again because it is far larger than the other two and only the
+      # site build reads it.
+      - name: Download previous showing registry
+        uses: clusterflick/release-downloader@v4
+        with:
+          token: ${{ secrets.PAT }}
+          repository: "clusterflick/data-diffed"
+          latest: true
+          fileName: "showing-registry.json"
+          out-file-path: "previous-registry"
+
+      - name: Build seen, venue and showing registries
         run: npm run registry -- ${{ steps.tags.outputs.current }}
 
       # The diff only writes its output when something actually changed, so its
